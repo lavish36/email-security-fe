@@ -1,8 +1,10 @@
 import axios from 'axios';
 
 // Create axios instance with base configuration
+// Use environment variable `REACT_APP_BACKEND_URL` if provided (CRA exposes REACT_APP_* vars).
+// Falls back to localhost for local development.
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000',
   timeout: 120000, // 120 seconds timeout for comprehensive domain scanning
   headers: {
     'Content-Type': 'application/json',
