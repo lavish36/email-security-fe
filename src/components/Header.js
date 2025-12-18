@@ -8,6 +8,7 @@ import {
   Container,
   useTheme,
   useMediaQuery,
+  Chip,
 } from '@mui/material';
 import {
   Security as SecurityIcon,
@@ -32,8 +33,8 @@ const Header = () => {
   };
 
   return (
-    <AppBar 
-      position="sticky" 
+    <AppBar
+      position="sticky"
       elevation={0}
       sx={{
         backgroundColor: 'rgba(255,255,255,0.9)',
@@ -63,12 +64,12 @@ const Header = () => {
             }}
             aria-label="Navigate to home"
           >
-            <SecurityIcon 
-              sx={{ 
-                color: 'primary.main', 
-                fontSize: 32, 
-                mr: 1 
-              }} 
+            <SecurityIcon
+              sx={{
+                color: 'primary.main',
+                fontSize: 32,
+                mr: 1
+              }}
             />
             <Typography
               variant="h6"
@@ -117,10 +118,10 @@ const Header = () => {
                 Scanner
               </Button>
               {[
-                { path: '/header-analysis', icon: <SpeedIcon />, label: 'Header Analysis' },
-                { path: '/generator', icon: <CodeIcon />, label: 'Generator' },
+                { path: '/header-analysis', icon: <SpeedIcon />, label: 'Header Analysis', chip: 'Coming Soon' },
+                { path: '/generator', icon: <CodeIcon />, label: 'Generator', chip: 'Coming Soon' },
                 { path: '/security-checks', icon: <CheckCircleIcon />, label: 'Security Checks' },
-                { path: '/intelligence', icon: <PublicIcon />, label: 'Intelligence' },
+                { path: '/intelligence', icon: <PublicIcon />, label: 'Intelligence', chip: 'Coming Soon' },
                 { path: '/guides', icon: <BookIcon />, label: 'Guides' },
                 { path: '/about', icon: <InfoIcon />, label: 'About' },
               ].map((navItem) => {
@@ -145,6 +146,21 @@ const Header = () => {
                     }}
                   >
                     {navItem.label}
+                    {navItem.chip && (
+                      <Chip
+                        label={navItem.chip}
+                        size="small"
+                        sx={{
+                          ml: 1,
+                          height: 20,
+                          fontSize: '0.65rem',
+                          cursor: 'inherit',
+                          backgroundColor: active ? 'white' : 'rgba(0, 0, 0, 0.08)',
+                          color: active ? 'primary.main' : 'text.secondary',
+                          fontWeight: 600,
+                        }}
+                      />
+                    )}
                   </Button>
                 );
               })}
@@ -154,7 +170,7 @@ const Header = () => {
           {/* Health Indicator */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <HealthIndicator />
-            
+
             {/* Action Buttons */}
             {/* <Box sx={{ display: 'flex', gap: 1 }}>
               {user ? (
@@ -214,7 +230,7 @@ const Header = () => {
           </Box>
         </Toolbar>
       </Container>
-      
+
       {/* Sign In Modal */}
       {/* <SignInModal
         open={signInOpen}

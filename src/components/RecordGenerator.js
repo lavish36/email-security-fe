@@ -51,6 +51,9 @@ import {
   Warning as WarningIcon,
   Replay as ReplayIcon,
   InfoOutlined as InfoIcon,
+  RocketLaunch as RocketLaunchIcon,
+  Code as CodeIcon,
+  Speed as SpeedIcon,
 } from '@mui/icons-material';
 import { domainSecurityAPI, apiUtils } from '../services/api';
 
@@ -1479,741 +1482,849 @@ const RecordGenerator = () => {
         </Box>
       </Fade>
 
-      <Fade in timeout={800}>
-        <Card
-          elevation={0}
-          sx={{
-            border: '1px solid',
-            borderColor: 'divider',
-            borderRadius: 0,
-            overflow: 'hidden',
-          }}
-        >
-          <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-            <Tabs
-              value={activeTab}
-              onChange={handleTabChange}
-              variant="scrollable"
-              scrollButtons="auto"
+      <Grid container spacing={3}>
+        <Grid item xs={12}>
+          <Fade in timeout={800}>
+            <Card
+              elevation={0}
               sx={{
-                mb: 4,
-                borderBottom: '1px solid',
+                border: '1px solid',
                 borderColor: 'divider',
-                '& .MuiTab-root': {
-                  textTransform: 'none',
-                  fontWeight: 500,
-                  minHeight: 56,
-                  fontSize: '0.95rem',
-                },
-                '& .Mui-selected': {
-                  color: 'primary.main',
-                },
+                borderRadius: 0,
+                overflow: 'hidden',
+                mb: 3,
               }}
             >
-              {tabs.map((tab, index) => (
-                <Tab
-                  key={index}
-                  label={
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      {tab.label}
-                      <Tooltip title={tab.description} arrow placement="top">
-                        <InfoIcon sx={{ fontSize: 16, color: 'action.active', opacity: 0.7, '&:hover': { opacity: 1 } }} />
-                      </Tooltip>
-                    </Box>
-                  }
-                  icon={tab.icon}
-                  iconPosition="start"
-                  sx={{
-                    '& .MuiTab-iconWrapper': {
-                      mb: 0.5,
-                    },
-                  }}
-                />
-              ))}
-            </Tabs>
-
-            {/* SPF Generator */}
-            {activeTab === 0 && (
-              <Zoom in timeout={400}>
-                <Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-                    <SecurityIcon color="primary" />
-                    <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                      SPF Record Generator
-                    </Typography>
-                  </Box>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Domain"
-                        value={spfForm.domain}
-                        onChange={(e) => {
-                          setSpfForm(prev => ({ ...prev, domain: e.target.value }));
-                          setFieldError('spfDomain', '');
-                          if (error) setError(null);
-                        }}
-                        placeholder="example.com"
-                        error={!!fieldErrors.spfDomain}
-                        helperText={fieldErrors.spfDomain}
+              <CardContent sx={{
+                py: { xs: 8, md: 12 },
+                textAlign: 'center',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: 400
+              }}>
+                <Fade in timeout={1000}>
+                  <Box>
+                    <Box
+                      sx={{
+                        display: 'inline-flex',
+                        p: 4,
+                        mb: 4,
+                        borderRadius: '50%',
+                        bgcolor: 'rgba(255, 152, 0, 0.1)',
+                        color: 'warning.main',
+                        position: 'relative',
+                      }}
+                    >
+                      <Box
                         sx={{
-                          '& .MuiOutlinedInput-root': {
-                            borderRadius: 0,
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          borderRadius: '50%',
+                          border: '2px solid',
+                          borderColor: 'warning.main',
+                          opacity: 0.3,
+                          animation: 'pulse 2s infinite',
+                          '@keyframes pulse': {
+                            '0%': { transform: 'scale(1)', opacity: 0.3 },
+                            '50%': { transform: 'scale(1.1)', opacity: 0.1 },
+                            '100%': { transform: 'scale(1)', opacity: 0.3 },
                           },
                         }}
                       />
-                    </Grid>
+                      <RocketLaunchIcon sx={{ fontSize: 64 }} />
+                    </Box>
 
-                    {/* Provider selection chips/cards */}
-                    {(providers?.providers && Object.keys(providers.providers).length > 0) ? (
+                    <Typography variant="h3" gutterBottom sx={{ fontWeight: 800, mb: 2 }}>
+                      Record Generator
+                      <Box component="span" sx={{ color: 'warning.main', display: 'block' }}>Coming Soon</Box>
+                    </Typography>
+
+                    <Typography
+                      variant="h6"
+                      color="text.secondary"
+                      sx={{
+                        maxWidth: 600,
+                        mx: 'auto',
+                        mb: 5,
+                        fontWeight: 400,
+                        lineHeight: 1.6
+                      }}
+                    >
+                      We're building a comprehensive tool to help you generate and validate DNS records for your email security.
+                    </Typography>
+
+                    <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center' }}>
+                      <Button
+                        variant="outlined"
+                        color="inherit"
+                        size="large"
+                        disabled
+                        startIcon={<CodeIcon />}
+                        sx={{ borderRadius: 2 }}
+                      >
+                        Record Generation
+                      </Button>
+                      <Button
+                        variant="outlined"
+                        color="inherit"
+                        size="large"
+                        disabled
+                        startIcon={<SpeedIcon />}
+                        sx={{ borderRadius: 2 }}
+                      >
+                        Validation
+                      </Button>
+                    </Box>
+                  </Box>
+                </Fade>
+              </CardContent>
+            </Card>
+          </Fade>
+        </Grid>
+      </Grid>
+
+      {false && (
+        <Fade in timeout={800}>
+          <Card
+            elevation={0}
+            sx={{
+              border: '1px solid',
+              borderColor: 'divider',
+              borderRadius: 0,
+              overflow: 'hidden',
+            }}
+          >
+            <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+              <Tabs
+                value={activeTab}
+                onChange={handleTabChange}
+                variant="scrollable"
+                scrollButtons="auto"
+                sx={{
+                  mb: 4,
+                  borderBottom: '1px solid',
+                  borderColor: 'divider',
+                  '& .MuiTab-root': {
+                    textTransform: 'none',
+                    fontWeight: 500,
+                    minHeight: 56,
+                    fontSize: '0.95rem',
+                  },
+                  '& .Mui-selected': {
+                    color: 'primary.main',
+                  },
+                }}
+              >
+                {tabs.map((tab, index) => (
+                  <Tab
+                    key={index}
+                    label={
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        {tab.label}
+                        <Tooltip title={tab.description} arrow placement="top">
+                          <InfoIcon sx={{ fontSize: 16, color: 'action.active', opacity: 0.7, '&:hover': { opacity: 1 } }} />
+                        </Tooltip>
+                      </Box>
+                    }
+                    icon={tab.icon}
+                    iconPosition="start"
+                    sx={{
+                      '& .MuiTab-iconWrapper': {
+                        mb: 0.5,
+                      },
+                    }}
+                  />
+                ))}
+              </Tabs>
+
+              {/* SPF Generator */}
+              {activeTab === 0 && (
+                <Zoom in timeout={400}>
+                  <Box>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                      <SecurityIcon color="primary" />
+                      <Typography variant="h5" sx={{ fontWeight: 600 }}>
+                        SPF Record Generator
+                      </Typography>
+                    </Box>
+                    <Grid container spacing={3}>
                       <Grid item xs={12}>
-                        <Paper
-                          variant="outlined"
-                          sx={{
-                            p: 3,
-                            borderRadius: 0,
-                            bgcolor: 'grey.50',
+                        <TextField
+                          fullWidth
+                          label="Domain"
+                          value={spfForm.domain}
+                          onChange={(e) => {
+                            setSpfForm(prev => ({ ...prev, domain: e.target.value }));
+                            setFieldError('spfDomain', '');
+                            if (error) setError(null);
                           }}
-                        >
-                          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-                            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                              Email Providers
-                            </Typography>
-                            <Chip
-                              label={`${providers.total || 0} available`}
-                              size="small"
-                              color="primary"
-                              variant="outlined"
-                            />
-                          </Box>
+                          placeholder="example.com"
+                          error={!!fieldErrors.spfDomain}
+                          helperText={fieldErrors.spfDomain}
+                          sx={{
+                            '& .MuiOutlinedInput-root': {
+                              borderRadius: 0,
+                            },
+                          }}
+                        />
+                      </Grid>
 
-                          {/* Popular providers first */}
-                          {providers.popular && providers.popular.length > 0 && (
-                            <Box sx={{ mb: 2 }}>
-                              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase', mb: 1, display: 'block' }}>
-                                ⭐ Popular
+                      {/* Provider selection chips/cards */}
+                      {(providers?.providers && Object.keys(providers.providers).length > 0) ? (
+                        <Grid item xs={12}>
+                          <Paper
+                            variant="outlined"
+                            sx={{
+                              p: 3,
+                              borderRadius: 0,
+                              bgcolor: 'grey.50',
+                            }}
+                          >
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                              <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                                Email Providers
                               </Typography>
-                              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
-                                {providers.popular.map(key => {
-                                  const info = providers.providers[key];
-                                  if (!info) return null;
-                                  const selected = spfForm.email_providers
-                                    .map(p => String(p).toLowerCase().trim())
-                                    .includes(String(key).toLowerCase().trim());
-                                  return (
-                                    <Chip
-                                      key={key}
-                                      label={key}
-                                      color={selected ? 'primary' : 'default'}
-                                      variant={selected ? 'filled' : 'outlined'}
-                                      onClick={() => toggleProvider(key)}
-                                      size="medium"
-                                      sx={{
-                                        cursor: 'pointer',
-                                        fontWeight: 500,
-                                        transition: 'all 0.2s ease-in-out',
-                                        '&:hover': {
-                                          transform: 'scale(1.05)',
-                                        },
-                                      }}
-                                    />
-                                  );
-                                })}
-                              </Box>
-                              <Divider />
+                              <Chip
+                                label={`${providers.total || 0} available`}
+                                size="small"
+                                color="primary"
+                                variant="outlined"
+                              />
                             </Box>
-                          )}
 
-                          {/* All providers by category */}
-                          {providers.categories && Object.entries(providers.categories).map(([catKey, catData]) => (
-                            <Box key={catKey} sx={{ mb: 2 }}>
-                              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase', mb: 1, display: 'block' }}>
-                                {catData.name}
-                              </Typography>
-                              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                                {catData.providers && catData.providers.map(key => {
-                                  const info = providers.providers[key];
-                                  if (!info) return null;
-                                  const selected = spfForm.email_providers
-                                    .map(p => String(p).toLowerCase().trim())
-                                    .includes(String(key).toLowerCase().trim());
-                                  return (
-                                    <Tooltip key={key} title={`SPF include: ${info.include}`} arrow>
+                            {/* Popular providers first */}
+                            {providers.popular && providers.popular.length > 0 && (
+                              <Box sx={{ mb: 2 }}>
+                                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase', mb: 1, display: 'block' }}>
+                                  ⭐ Popular
+                                </Typography>
+                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
+                                  {providers.popular.map(key => {
+                                    const info = providers.providers[key];
+                                    if (!info) return null;
+                                    const selected = spfForm.email_providers
+                                      .map(p => String(p).toLowerCase().trim())
+                                      .includes(String(key).toLowerCase().trim());
+                                    return (
                                       <Chip
+                                        key={key}
                                         label={key}
                                         color={selected ? 'primary' : 'default'}
                                         variant={selected ? 'filled' : 'outlined'}
                                         onClick={() => toggleProvider(key)}
-                                        size="small"
+                                        size="medium"
                                         sx={{
                                           cursor: 'pointer',
+                                          fontWeight: 500,
                                           transition: 'all 0.2s ease-in-out',
                                           '&:hover': {
                                             transform: 'scale(1.05)',
                                           },
                                         }}
                                       />
-                                    </Tooltip>
-                                  );
-                                })}
+                                    );
+                                  })}
+                                </Box>
+                                <Divider />
                               </Box>
+                            )}
+
+                            {/* All providers by category */}
+                            {providers.categories && Object.entries(providers.categories).map(([catKey, catData]) => (
+                              <Box key={catKey} sx={{ mb: 2 }}>
+                                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase', mb: 1, display: 'block' }}>
+                                  {catData.name}
+                                </Typography>
+                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                                  {catData.providers && catData.providers.map(key => {
+                                    const info = providers.providers[key];
+                                    if (!info) return null;
+                                    const selected = spfForm.email_providers
+                                      .map(p => String(p).toLowerCase().trim())
+                                      .includes(String(key).toLowerCase().trim());
+                                    return (
+                                      <Tooltip key={key} title={`SPF include: ${info.include}`} arrow>
+                                        <Chip
+                                          label={key}
+                                          color={selected ? 'primary' : 'default'}
+                                          variant={selected ? 'filled' : 'outlined'}
+                                          onClick={() => toggleProvider(key)}
+                                          size="small"
+                                          sx={{
+                                            cursor: 'pointer',
+                                            transition: 'all 0.2s ease-in-out',
+                                            '&:hover': {
+                                              transform: 'scale(1.05)',
+                                            },
+                                          }}
+                                        />
+                                      </Tooltip>
+                                    );
+                                  })}
+                                </Box>
+                              </Box>
+                            ))}
+                          </Paper>
+                        </Grid>
+                      ) : (Object.keys(providers).length > 0 && (
+                        <Grid item xs={12}>
+                          <Paper variant="outlined" sx={{ p: 3, borderRadius: 0, bgcolor: 'grey.50' }}>
+                            <Typography variant="subtitle1" sx={{ mb: 2, fontWeight: 600 }}>
+                              Common Email Providers
+                            </Typography>
+                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                              {Object.entries(providers).map(([key, info]) => {
+                                const selected = spfForm.email_providers
+                                  .map(p => String(p).toLowerCase().trim())
+                                  .includes(String(key).toLowerCase().trim());
+                                return (
+                                  <Chip
+                                    key={key}
+                                    label={`${key}${info?.include ? ` → ${info.include}` : ''}`}
+                                    color={selected ? 'primary' : 'default'}
+                                    variant={selected ? 'filled' : 'outlined'}
+                                    onClick={() => toggleProvider(key)}
+                                    size="medium"
+                                    sx={{
+                                      cursor: 'pointer',
+                                      transition: 'all 0.2s ease-in-out',
+                                      '&:hover': {
+                                        transform: 'scale(1.05)',
+                                      },
+                                    }}
+                                  />
+                                );
+                              })}
                             </Box>
-                          ))}
-                        </Paper>
-                      </Grid>
-                    ) : (Object.keys(providers).length > 0 && (
+                          </Paper>
+                        </Grid>
+                      ))}
+
                       <Grid item xs={12}>
-                        <Paper variant="outlined" sx={{ p: 3, borderRadius: 0, bgcolor: 'grey.50' }}>
-                          <Typography variant="subtitle1" sx={{ mb: 2, fontWeight: 600 }}>
-                            Common Email Providers
-                          </Typography>
-                          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                            {Object.entries(providers).map(([key, info]) => {
-                              const selected = spfForm.email_providers
-                                .map(p => String(p).toLowerCase().trim())
-                                .includes(String(key).toLowerCase().trim());
-                              return (
-                                <Chip
-                                  key={key}
-                                  label={`${key}${info?.include ? ` → ${info.include}` : ''}`}
-                                  color={selected ? 'primary' : 'default'}
-                                  variant={selected ? 'filled' : 'outlined'}
-                                  onClick={() => toggleProvider(key)}
-                                  size="medium"
-                                  sx={{
-                                    cursor: 'pointer',
-                                    transition: 'all 0.2s ease-in-out',
-                                    '&:hover': {
-                                      transform: 'scale(1.05)',
-                                    },
-                                  }}
-                                />
-                              );
-                            })}
-                          </Box>
-                        </Paper>
-                      </Grid>
-                    ))}
-
-                    <Grid item xs={12}>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-                        <TextField
-                          label="Custom Mechanism"
-                          value={customMechanism}
-                          onChange={(e) => setCustomMechanism(e.target.value)}
-                          placeholder="include:custom.example.com"
-                          size="small"
-                        />
-                        <Button
-                          onClick={addCustomMechanism}
-                          startIcon={<AddIcon />}
-                          size="small"
-                        >
-                          Add
-                        </Button>
-                      </Box>
-                      {spfForm.custom_mechanisms.length > 0 && (
-                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                          {spfForm.custom_mechanisms.map((mechanism, index) => (
-                            <Chip
-                              key={index}
-                              label={mechanism}
-                              onDelete={() => removeCustomMechanism(index)}
-                              size="small"
-                            />
-                          ))}
-                        </Box>
-                      )}
-                    </Grid>
-                    <Grid item xs={12}>
-                      <FormControlLabel
-                        control={
-                          <Checkbox
-                            checked={spfForm.include_all}
-                            onChange={(e) => setSpfForm(prev => ({ ...prev, include_all: e.target.checked }))}
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+                          <TextField
+                            label="Custom Mechanism"
+                            value={customMechanism}
+                            onChange={(e) => setCustomMechanism(e.target.value)}
+                            placeholder="include:custom.example.com"
+                            size="small"
                           />
-                        }
-                        label="Include ~all mechanism"
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Button
-                        variant="contained"
-                        size="large"
-                        onClick={() => generateSPF()}
-                        disabled={loading || !spfForm.domain}
-                        startIcon={loading ? <CircularProgress size={20} /> : <SecurityIcon />}
-                        sx={{
-                          px: 4,
-                          py: 1.5,
-                          borderRadius: 0,
-                          textTransform: 'none',
-                          fontWeight: 600,
-                          boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
-                          '&:hover': {
-                            boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
-                            transform: 'translateY(-2px)',
-                          },
-                          transition: 'all 0.2s ease-in-out',
-                        }}
-                      >
-                        Generate SPF Record
-                      </Button>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Zoom>
-            )}
-
-            {/* DKIM Generator */}
-            {activeTab === 1 && (
-              <Zoom in timeout={400}>
-                <Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-                    <VerifiedIcon color="primary" />
-                    <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                      DKIM Record Generator
-                    </Typography>
-                  </Box>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12} md={6}>
-                      <TextField
-                        fullWidth
-                        label="Domain"
-                        value={dkimForm.domain}
-                        onChange={(e) => { setDkimForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('dkimDomain', ''); if (error) setError(null); }}
-                        placeholder="example.com"
-                        error={!!fieldErrors.dkimDomain}
-                        helperText={fieldErrors.dkimDomain}
-                      />
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <TextField
-                        fullWidth
-                        label="Selector"
-                        value={dkimForm.selector}
-                        onChange={(e) => { setDkimForm(prev => ({ ...prev, selector: e.target.value })); setFieldError('dkimSelector', ''); if (error) setError(null); }}
-                        placeholder="default"
-                        error={!!fieldErrors.dkimSelector}
-                        helperText={fieldErrors.dkimSelector}
-                      />
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <FormControl fullWidth>
-                        <InputLabel>Algorithm</InputLabel>
-                        <Select
-                          value={dkimForm.algorithm}
-                          onChange={(e) => setDkimForm(prev => ({ ...prev, algorithm: e.target.value }))}
-                          label="Algorithm"
-                        >
-                          <MenuItem value="rsa">RSA</MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <FormControl fullWidth>
-                        <InputLabel>Key Size</InputLabel>
-                        <Select
-                          value={dkimForm.key_size}
-                          onChange={(e) => setDkimForm(prev => ({ ...prev, key_size: e.target.value }))}
-                          label="Key Size"
-                        >
-                          <MenuItem value={1024}>1024 bits</MenuItem>
-                          <MenuItem value={2048}>2048 bits</MenuItem>
-                          <MenuItem value={4096}>4096 bits</MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Button
-                        variant="contained"
-                        size="large"
-                        onClick={() => generateDKIM()}
-                        disabled={loading || !dkimForm.domain}
-                        startIcon={loading ? <CircularProgress size={20} /> : <VerifiedIcon />}
-                        sx={{
-                          px: 4,
-                          py: 1.5,
-                          borderRadius: 0,
-                          textTransform: 'none',
-                          fontWeight: 600,
-                          boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
-                          '&:hover': {
-                            boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
-                            transform: 'translateY(-2px)',
-                          },
-                          transition: 'all 0.2s ease-in-out',
-                        }}
-                      >
-                        Generate DKIM Record
-                      </Button>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Zoom>
-            )}
-
-            {/* DMARC Generator */}
-            {activeTab === 2 && (
-              <Zoom in timeout={400}>
-                <Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-                    <EmailIcon color="primary" />
-                    <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                      DMARC Record Generator
-                    </Typography>
-                  </Box>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Domain"
-                        value={dmarcForm.domain}
-                        onChange={(e) => { setDmarcForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('dmarcDomain', ''); if (error) setError(null); }}
-                        placeholder="example.com"
-                        error={!!fieldErrors.dmarcDomain}
-                        helperText={fieldErrors.dmarcDomain}
-                      />
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <FormControl fullWidth>
-                        <InputLabel>Policy</InputLabel>
-                        <Select
-                          value={dmarcForm.policy}
-                          onChange={(e) => setDmarcForm(prev => ({ ...prev, policy: e.target.value }))}
-                          label="Policy"
-                        >
-                          {Object.keys(policies).map((policy) => (
-                            <MenuItem key={policy} value={policy}>
-                              {policy} - {policies[policy]?.description}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <FormControl fullWidth>
-                        <InputLabel>Subdomain Policy</InputLabel>
-                        <Select
-                          value={dmarcForm.subdomain_policy}
-                          onChange={(e) => setDmarcForm(prev => ({ ...prev, subdomain_policy: e.target.value }))}
-                          label="Subdomain Policy"
-                        >
-                          <MenuItem value="none">None</MenuItem>
-                          <MenuItem value="quarantine">Quarantine</MenuItem>
-                          <MenuItem value="reject">Reject</MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <TextField
-                        fullWidth
-                        label="Report URI"
-                        value={dmarcForm.report_uri}
-                        onChange={(e) => { setDmarcForm(prev => ({ ...prev, report_uri: e.target.value })); setFieldError('dmarcReportUri', ''); if (error) setError(null); }}
-                        placeholder="mailto:dmarc@example.com"
-                        error={!!fieldErrors.dmarcReportUri}
-                        helperText={fieldErrors.dmarcReportUri}
-                      />
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <TextField
-                        fullWidth
-                        label="Forensic URI"
-                        value={dmarcForm.forensic_uri}
-                        onChange={(e) => setDmarcForm(prev => ({ ...prev, forensic_uri: e.target.value }))}
-                        placeholder="mailto:dmarc-forensic@example.com"
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      {/* Policy cards for quick selection */}
-                      {Object.keys(policies).length > 0 && (
-                        <Paper
-                          variant="outlined"
+                          <Button
+                            onClick={addCustomMechanism}
+                            startIcon={<AddIcon />}
+                            size="small"
+                          >
+                            Add
+                          </Button>
+                        </Box>
+                        {spfForm.custom_mechanisms.length > 0 && (
+                          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                            {spfForm.custom_mechanisms.map((mechanism, index) => (
+                              <Chip
+                                key={index}
+                                label={mechanism}
+                                onDelete={() => removeCustomMechanism(index)}
+                                size="small"
+                              />
+                            ))}
+                          </Box>
+                        )}
+                      </Grid>
+                      <Grid item xs={12}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={spfForm.include_all}
+                              onChange={(e) => setSpfForm(prev => ({ ...prev, include_all: e.target.checked }))}
+                            />
+                          }
+                          label="Include ~all mechanism"
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Button
+                          variant="contained"
+                          size="large"
+                          onClick={() => generateSPF()}
+                          disabled={loading || !spfForm.domain}
+                          startIcon={loading ? <CircularProgress size={20} /> : <SecurityIcon />}
                           sx={{
-                            p: 3,
+                            px: 4,
+                            py: 1.5,
                             borderRadius: 0,
-                            bgcolor: 'grey.50',
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
+                            '&:hover': {
+                              boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
+                              transform: 'translateY(-2px)',
+                            },
+                            transition: 'all 0.2s ease-in-out',
                           }}
                         >
-                          <Typography variant="subtitle1" sx={{ mb: 2, fontWeight: 600 }}>
-                            Policy Options
-                          </Typography>
-                          <Grid container spacing={2}>
-                            {Object.entries(policies).map(([key, info]) => (
-                              <Grid key={key} item xs={12} md={4}>
-                                <Paper
-                                  sx={{
-                                    p: 2.5,
-                                    border: 2,
-                                    borderColor: dmarcForm.policy === key ? 'primary.main' : 'divider',
-                                    borderRadius: 0,
-                                    cursor: 'pointer',
-                                    transition: 'all 0.2s ease-in-out',
-                                    bgcolor: dmarcForm.policy === key ? 'rgba(25, 118, 210, 0.04)' : 'background.paper',
-                                    '&:hover': {
-                                      borderColor: 'primary.main',
-                                      transform: 'translateY(-2px)',
-                                      boxShadow: 2,
-                                    },
-                                  }}
-                                  onClick={() => setDmarcForm(prev => ({ ...prev, policy: key }))}
-                                >
-                                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-                                    <Typography variant="subtitle1" sx={{ fontWeight: 600, textTransform: 'capitalize' }}>
-                                      {key}
-                                    </Typography>
-                                    <Chip
-                                      size="small"
-                                      color={key === 'reject' ? 'error' : key === 'quarantine' ? 'warning' : 'default'}
-                                      label={key}
-                                      sx={{ fontWeight: 600 }}
-                                    />
-                                  </Box>
-                                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.6 }}>
-                                    {info?.description}
-                                  </Typography>
-                                  <Button
-                                    size="small"
-                                    variant={dmarcForm.policy === key ? 'contained' : 'outlined'}
-                                    fullWidth
-                                    sx={{
-                                      textTransform: 'none',
-                                      borderRadius: 0,
-                                    }}
-                                  >
-                                    {dmarcForm.policy === key ? 'Selected' : 'Select'}
-                                  </Button>
-                                </Paper>
-                              </Grid>
-                            ))}
-                          </Grid>
-                        </Paper>
-                      )}
+                          Generate SPF Record
+                        </Button>
+                      </Grid>
                     </Grid>
-                    <Grid item xs={12}>
-                      <Button
-                        variant="contained"
-                        size="large"
-                        onClick={() => generateDMARC()}
-                        disabled={loading || !dmarcForm.domain}
-                        startIcon={loading ? <CircularProgress size={20} /> : <EmailIcon />}
-                        sx={{
-                          px: 4,
-                          py: 1.5,
-                          borderRadius: 0,
-                          textTransform: 'none',
-                          fontWeight: 600,
-                          boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
-                          '&:hover': {
-                            boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
-                            transform: 'translateY(-2px)',
-                          },
-                          transition: 'all 0.2s ease-in-out',
-                        }}
-                      >
-                        Generate DMARC Record
-                      </Button>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Zoom>
-            )}
-
-            {/* MTA-STS Generator */}
-            {activeTab === 3 && (
-              <Zoom in timeout={400}>
-                <Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-                    <ShieldIcon color="primary" />
-                    <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                      MTA-STS Record Generator
-                    </Typography>
                   </Box>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Domain"
-                        value={mtastsForm.domain}
-                        onChange={(e) => { setMtastsForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('mtastsDomain', ''); if (error) setError(null); }}
-                        placeholder="example.com"
-                        error={!!fieldErrors.mtastsDomain}
-                        helperText={fieldErrors.mtastsDomain}
-                      />
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <FormControl fullWidth>
-                        <InputLabel>Mode</InputLabel>
-                        <Select
-                          value={mtastsForm.mode}
-                          onChange={(e) => setMtastsForm(prev => ({ ...prev, mode: e.target.value }))}
-                          label="Mode"
-                        >
-                          <MenuItem value="none">None</MenuItem>
-                          <MenuItem value="testing">Testing</MenuItem>
-                          <MenuItem value="enforce">Enforce</MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={12} md={6}>
-                      <TextField
-                        fullWidth
-                        type="number"
-                        label="Max Age (seconds)"
-                        value={mtastsForm.max_age}
-                        onChange={(e) => setMtastsForm(prev => ({ ...prev, max_age: parseInt(e.target.value) }))}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Typography variant="subtitle2" sx={{ mb: 1 }}>
-                        MX Records
+                </Zoom>
+              )}
+
+              {/* DKIM Generator */}
+              {activeTab === 1 && (
+                <Zoom in timeout={400}>
+                  <Box>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                      <VerifiedIcon color="primary" />
+                      <Typography variant="h5" sx={{ fontWeight: 600 }}>
+                        DKIM Record Generator
                       </Typography>
-                      {mtastsForm.mx_records.map((record, index) => (
-                        <Box key={index} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-                          <TextField
-                            fullWidth
-                            label={`MX Record ${index + 1}`}
-                            value={record}
-                            onChange={(e) => updateMXRecord(index, e.target.value)}
-                            placeholder="mail.example.com"
-                            size="small"
-                          />
-                          <IconButton
-                            onClick={() => removeMXRecord(index)}
-                            size="small"
-                            disabled={mtastsForm.mx_records.length === 1}
+                    </Box>
+                    <Grid container spacing={3}>
+                      <Grid item xs={12} md={6}>
+                        <TextField
+                          fullWidth
+                          label="Domain"
+                          value={dkimForm.domain}
+                          onChange={(e) => { setDkimForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('dkimDomain', ''); if (error) setError(null); }}
+                          placeholder="example.com"
+                          error={!!fieldErrors.dkimDomain}
+                          helperText={fieldErrors.dkimDomain}
+                        />
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <TextField
+                          fullWidth
+                          label="Selector"
+                          value={dkimForm.selector}
+                          onChange={(e) => { setDkimForm(prev => ({ ...prev, selector: e.target.value })); setFieldError('dkimSelector', ''); if (error) setError(null); }}
+                          placeholder="default"
+                          error={!!fieldErrors.dkimSelector}
+                          helperText={fieldErrors.dkimSelector}
+                        />
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <FormControl fullWidth>
+                          <InputLabel>Algorithm</InputLabel>
+                          <Select
+                            value={dkimForm.algorithm}
+                            onChange={(e) => setDkimForm(prev => ({ ...prev, algorithm: e.target.value }))}
+                            label="Algorithm"
                           >
-                            <RemoveIcon />
-                          </IconButton>
-                        </Box>
-                      ))}
-                      <Button
-                        onClick={addMXRecord}
-                        startIcon={<AddIcon />}
-                        size="small"
-                        sx={{ mt: 1 }}
-                      >
-                        Add MX Record
-                      </Button>
+                            <MenuItem value="rsa">RSA</MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <FormControl fullWidth>
+                          <InputLabel>Key Size</InputLabel>
+                          <Select
+                            value={dkimForm.key_size}
+                            onChange={(e) => setDkimForm(prev => ({ ...prev, key_size: e.target.value }))}
+                            label="Key Size"
+                          >
+                            <MenuItem value={1024}>1024 bits</MenuItem>
+                            <MenuItem value={2048}>2048 bits</MenuItem>
+                            <MenuItem value={4096}>4096 bits</MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Button
+                          variant="contained"
+                          size="large"
+                          onClick={() => generateDKIM()}
+                          disabled={loading || !dkimForm.domain}
+                          startIcon={loading ? <CircularProgress size={20} /> : <VerifiedIcon />}
+                          sx={{
+                            px: 4,
+                            py: 1.5,
+                            borderRadius: 0,
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
+                            '&:hover': {
+                              boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
+                              transform: 'translateY(-2px)',
+                            },
+                            transition: 'all 0.2s ease-in-out',
+                          }}
+                        >
+                          Generate DKIM Record
+                        </Button>
+                      </Grid>
                     </Grid>
-                    <Grid item xs={12}>
-                      <FormControlLabel
-                        control={
-                          <Checkbox
-                            checked={mtastsForm.include_subdomains}
-                            onChange={(e) => setMtastsForm(prev => ({ ...prev, include_subdomains: e.target.checked }))}
-                          />
-                        }
-                        label="Include subdomains"
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Button
-                        variant="contained"
-                        size="large"
-                        onClick={() => generateMTASTS()}
-                        disabled={loading || !mtastsForm.domain}
-                        startIcon={loading ? <CircularProgress size={20} /> : <ShieldIcon />}
-                        sx={{
-                          px: 4,
-                          py: 1.5,
-                          borderRadius: 0,
-                          textTransform: 'none',
-                          fontWeight: 600,
-                          boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
-                          '&:hover': {
-                            boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
-                            transform: 'translateY(-2px)',
-                          },
-                          transition: 'all 0.2s ease-in-out',
-                        }}
-                      >
-                        Generate MTA-STS Record
-                      </Button>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Zoom>
-            )}
-
-            {/* TLS-RPT Generator */}
-            {activeTab === 4 && (
-              <Zoom in timeout={400}>
-                <Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-                    <ReportIcon color="primary" />
-                    <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                      TLS-RPT Record Generator
-                    </Typography>
                   </Box>
-                  <Grid container spacing={3}>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Domain"
-                        value={tlsrptForm.domain}
-                        onChange={(e) => { setTlsrptForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('tlsrptDomain', ''); if (error) setError(null); }}
-                        placeholder="example.com"
-                        error={!!fieldErrors.tlsrptDomain}
-                        helperText={fieldErrors.tlsrptDomain}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Report URI(s)"
-                        value={tlsrptForm.report_uri}
-                        onChange={(e) => { setTlsrptForm(prev => ({ ...prev, report_uri: e.target.value })); setFieldError('tlsrptReportUri', ''); if (error) setError(null); }}
-                        placeholder="reports@example.com, mailto:sec@example.com, https://report.example.com/tls"
-                        error={!!fieldErrors.tlsrptReportUri}
-                        helperText={fieldErrors.tlsrptReportUri || 'Comma-separated. mailto: will be added if missing.'}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <FormControlLabel
-                        control={
-                          <Checkbox
-                            checked={tlsrptForm.include_subdomains}
-                            onChange={(e) => setTlsrptForm(prev => ({ ...prev, include_subdomains: e.target.checked }))}
-                          />
-                        }
-                        label="Include subdomains"
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Button
-                        variant="contained"
-                        size="large"
-                        onClick={() => generateTLSRPT()}
-                        disabled={loading || !tlsrptForm.domain || !tlsrptForm.report_uri}
-                        startIcon={loading ? <CircularProgress size={20} /> : <ReportIcon />}
-                        sx={{
-                          px: 4,
-                          py: 1.5,
-                          borderRadius: 0,
-                          textTransform: 'none',
-                          fontWeight: 600,
-                          boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
-                          '&:hover': {
-                            boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
-                            transform: 'translateY(-2px)',
-                          },
-                          transition: 'all 0.2s ease-in-out',
-                        }}
-                      >
-                        Generate TLS-RPT Record
-                      </Button>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Zoom>
-            )}
+                </Zoom>
+              )}
 
-            {renderResult()}
-          </CardContent>
-        </Card>
-      </Fade>
+              {/* DMARC Generator */}
+              {activeTab === 2 && (
+                <Zoom in timeout={400}>
+                  <Box>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                      <EmailIcon color="primary" />
+                      <Typography variant="h5" sx={{ fontWeight: 600 }}>
+                        DMARC Record Generator
+                      </Typography>
+                    </Box>
+                    <Grid container spacing={3}>
+                      <Grid item xs={12}>
+                        <TextField
+                          fullWidth
+                          label="Domain"
+                          value={dmarcForm.domain}
+                          onChange={(e) => { setDmarcForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('dmarcDomain', ''); if (error) setError(null); }}
+                          placeholder="example.com"
+                          error={!!fieldErrors.dmarcDomain}
+                          helperText={fieldErrors.dmarcDomain}
+                        />
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <FormControl fullWidth>
+                          <InputLabel>Policy</InputLabel>
+                          <Select
+                            value={dmarcForm.policy}
+                            onChange={(e) => setDmarcForm(prev => ({ ...prev, policy: e.target.value }))}
+                            label="Policy"
+                          >
+                            {Object.keys(policies).map((policy) => (
+                              <MenuItem key={policy} value={policy}>
+                                {policy} - {policies[policy]?.description}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        </FormControl>
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <FormControl fullWidth>
+                          <InputLabel>Subdomain Policy</InputLabel>
+                          <Select
+                            value={dmarcForm.subdomain_policy}
+                            onChange={(e) => setDmarcForm(prev => ({ ...prev, subdomain_policy: e.target.value }))}
+                            label="Subdomain Policy"
+                          >
+                            <MenuItem value="none">None</MenuItem>
+                            <MenuItem value="quarantine">Quarantine</MenuItem>
+                            <MenuItem value="reject">Reject</MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <TextField
+                          fullWidth
+                          label="Report URI"
+                          value={dmarcForm.report_uri}
+                          onChange={(e) => { setDmarcForm(prev => ({ ...prev, report_uri: e.target.value })); setFieldError('dmarcReportUri', ''); if (error) setError(null); }}
+                          placeholder="mailto:dmarc@example.com"
+                          error={!!fieldErrors.dmarcReportUri}
+                          helperText={fieldErrors.dmarcReportUri}
+                        />
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <TextField
+                          fullWidth
+                          label="Forensic URI"
+                          value={dmarcForm.forensic_uri}
+                          onChange={(e) => setDmarcForm(prev => ({ ...prev, forensic_uri: e.target.value }))}
+                          placeholder="mailto:dmarc-forensic@example.com"
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        {/* Policy cards for quick selection */}
+                        {Object.keys(policies).length > 0 && (
+                          <Paper
+                            variant="outlined"
+                            sx={{
+                              p: 3,
+                              borderRadius: 0,
+                              bgcolor: 'grey.50',
+                            }}
+                          >
+                            <Typography variant="subtitle1" sx={{ mb: 2, fontWeight: 600 }}>
+                              Policy Options
+                            </Typography>
+                            <Grid container spacing={2}>
+                              {Object.entries(policies).map(([key, info]) => (
+                                <Grid key={key} item xs={12} md={4}>
+                                  <Paper
+                                    sx={{
+                                      p: 2.5,
+                                      border: 2,
+                                      borderColor: dmarcForm.policy === key ? 'primary.main' : 'divider',
+                                      borderRadius: 0,
+                                      cursor: 'pointer',
+                                      transition: 'all 0.2s ease-in-out',
+                                      bgcolor: dmarcForm.policy === key ? 'rgba(25, 118, 210, 0.04)' : 'background.paper',
+                                      '&:hover': {
+                                        borderColor: 'primary.main',
+                                        transform: 'translateY(-2px)',
+                                        boxShadow: 2,
+                                      },
+                                    }}
+                                    onClick={() => setDmarcForm(prev => ({ ...prev, policy: key }))}
+                                  >
+                                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
+                                      <Typography variant="subtitle1" sx={{ fontWeight: 600, textTransform: 'capitalize' }}>
+                                        {key}
+                                      </Typography>
+                                      <Chip
+                                        size="small"
+                                        color={key === 'reject' ? 'error' : key === 'quarantine' ? 'warning' : 'default'}
+                                        label={key}
+                                        sx={{ fontWeight: 600 }}
+                                      />
+                                    </Box>
+                                    <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.6 }}>
+                                      {info?.description}
+                                    </Typography>
+                                    <Button
+                                      size="small"
+                                      variant={dmarcForm.policy === key ? 'contained' : 'outlined'}
+                                      fullWidth
+                                      sx={{
+                                        textTransform: 'none',
+                                        borderRadius: 0,
+                                      }}
+                                    >
+                                      {dmarcForm.policy === key ? 'Selected' : 'Select'}
+                                    </Button>
+                                  </Paper>
+                                </Grid>
+                              ))}
+                            </Grid>
+                          </Paper>
+                        )}
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Button
+                          variant="contained"
+                          size="large"
+                          onClick={() => generateDMARC()}
+                          disabled={loading || !dmarcForm.domain}
+                          startIcon={loading ? <CircularProgress size={20} /> : <EmailIcon />}
+                          sx={{
+                            px: 4,
+                            py: 1.5,
+                            borderRadius: 0,
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
+                            '&:hover': {
+                              boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
+                              transform: 'translateY(-2px)',
+                            },
+                            transition: 'all 0.2s ease-in-out',
+                          }}
+                        >
+                          Generate DMARC Record
+                        </Button>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                </Zoom>
+              )}
+
+              {/* MTA-STS Generator */}
+              {activeTab === 3 && (
+                <Zoom in timeout={400}>
+                  <Box>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                      <ShieldIcon color="primary" />
+                      <Typography variant="h5" sx={{ fontWeight: 600 }}>
+                        MTA-STS Record Generator
+                      </Typography>
+                    </Box>
+                    <Grid container spacing={3}>
+                      <Grid item xs={12}>
+                        <TextField
+                          fullWidth
+                          label="Domain"
+                          value={mtastsForm.domain}
+                          onChange={(e) => { setMtastsForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('mtastsDomain', ''); if (error) setError(null); }}
+                          placeholder="example.com"
+                          error={!!fieldErrors.mtastsDomain}
+                          helperText={fieldErrors.mtastsDomain}
+                        />
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <FormControl fullWidth>
+                          <InputLabel>Mode</InputLabel>
+                          <Select
+                            value={mtastsForm.mode}
+                            onChange={(e) => setMtastsForm(prev => ({ ...prev, mode: e.target.value }))}
+                            label="Mode"
+                          >
+                            <MenuItem value="none">None</MenuItem>
+                            <MenuItem value="testing">Testing</MenuItem>
+                            <MenuItem value="enforce">Enforce</MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Grid>
+                      <Grid item xs={12} md={6}>
+                        <TextField
+                          fullWidth
+                          type="number"
+                          label="Max Age (seconds)"
+                          value={mtastsForm.max_age}
+                          onChange={(e) => setMtastsForm(prev => ({ ...prev, max_age: parseInt(e.target.value) }))}
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                          MX Records
+                        </Typography>
+                        {mtastsForm.mx_records.map((record, index) => (
+                          <Box key={index} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+                            <TextField
+                              fullWidth
+                              label={`MX Record ${index + 1}`}
+                              value={record}
+                              onChange={(e) => updateMXRecord(index, e.target.value)}
+                              placeholder="mail.example.com"
+                              size="small"
+                            />
+                            <IconButton
+                              onClick={() => removeMXRecord(index)}
+                              size="small"
+                              disabled={mtastsForm.mx_records.length === 1}
+                            >
+                              <RemoveIcon />
+                            </IconButton>
+                          </Box>
+                        ))}
+                        <Button
+                          onClick={addMXRecord}
+                          startIcon={<AddIcon />}
+                          size="small"
+                          sx={{ mt: 1 }}
+                        >
+                          Add MX Record
+                        </Button>
+                      </Grid>
+                      <Grid item xs={12}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={mtastsForm.include_subdomains}
+                              onChange={(e) => setMtastsForm(prev => ({ ...prev, include_subdomains: e.target.checked }))}
+                            />
+                          }
+                          label="Include subdomains"
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Button
+                          variant="contained"
+                          size="large"
+                          onClick={() => generateMTASTS()}
+                          disabled={loading || !mtastsForm.domain}
+                          startIcon={loading ? <CircularProgress size={20} /> : <ShieldIcon />}
+                          sx={{
+                            px: 4,
+                            py: 1.5,
+                            borderRadius: 0,
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
+                            '&:hover': {
+                              boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
+                              transform: 'translateY(-2px)',
+                            },
+                            transition: 'all 0.2s ease-in-out',
+                          }}
+                        >
+                          Generate MTA-STS Record
+                        </Button>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                </Zoom>
+              )}
+
+              {/* TLS-RPT Generator */}
+              {activeTab === 4 && (
+                <Zoom in timeout={400}>
+                  <Box>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                      <ReportIcon color="primary" />
+                      <Typography variant="h5" sx={{ fontWeight: 600 }}>
+                        TLS-RPT Record Generator
+                      </Typography>
+                    </Box>
+                    <Grid container spacing={3}>
+                      <Grid item xs={12}>
+                        <TextField
+                          fullWidth
+                          label="Domain"
+                          value={tlsrptForm.domain}
+                          onChange={(e) => { setTlsrptForm(prev => ({ ...prev, domain: e.target.value })); setFieldError('tlsrptDomain', ''); if (error) setError(null); }}
+                          placeholder="example.com"
+                          error={!!fieldErrors.tlsrptDomain}
+                          helperText={fieldErrors.tlsrptDomain}
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        <TextField
+                          fullWidth
+                          label="Report URI(s)"
+                          value={tlsrptForm.report_uri}
+                          onChange={(e) => { setTlsrptForm(prev => ({ ...prev, report_uri: e.target.value })); setFieldError('tlsrptReportUri', ''); if (error) setError(null); }}
+                          placeholder="reports@example.com, mailto:sec@example.com, https://report.example.com/tls"
+                          error={!!fieldErrors.tlsrptReportUri}
+                          helperText={fieldErrors.tlsrptReportUri || 'Comma-separated. mailto: will be added if missing.'}
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={tlsrptForm.include_subdomains}
+                              onChange={(e) => setTlsrptForm(prev => ({ ...prev, include_subdomains: e.target.checked }))}
+                            />
+                          }
+                          label="Include subdomains"
+                        />
+                      </Grid>
+                      <Grid item xs={12}>
+                        <Button
+                          variant="contained"
+                          size="large"
+                          onClick={() => generateTLSRPT()}
+                          disabled={loading || !tlsrptForm.domain || !tlsrptForm.report_uri}
+                          startIcon={loading ? <CircularProgress size={20} /> : <ReportIcon />}
+                          sx={{
+                            px: 4,
+                            py: 1.5,
+                            borderRadius: 0,
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            boxShadow: '0 4px 14px rgba(25, 118, 210, 0.3)',
+                            '&:hover': {
+                              boxShadow: '0 6px 20px rgba(25, 118, 210, 0.4)',
+                              transform: 'translateY(-2px)',
+                            },
+                            transition: 'all 0.2s ease-in-out',
+                          }}
+                        >
+                          Generate TLS-RPT Record
+                        </Button>
+                      </Grid>
+                    </Grid>
+                  </Box>
+                </Zoom>
+              )}
+
+              {renderResult()}
+            </CardContent>
+          </Card>
+        </Fade>
+      )}
 
       <Snackbar
         open={snackbarOpen}

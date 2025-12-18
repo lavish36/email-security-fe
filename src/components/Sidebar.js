@@ -12,6 +12,7 @@ import {
   Tooltip,
   useTheme,
   useMediaQuery,
+  Chip,
 } from '@mui/material';
 import {
   Security as SecurityIcon,
@@ -54,10 +55,10 @@ const Sidebar = ({ children }) => {
 
   const navItems = [
     { path: '/', icon: <DashboardIcon />, label: 'Scanner', exact: true },
-    { path: '/header-analysis', icon: <SpeedIcon />, label: 'Header Analysis' },
-    { path: '/generator', icon: <CodeIcon />, label: 'Generator' },
+    { path: '/header-analysis', icon: <SpeedIcon />, label: 'Header Analysis', chip: 'Coming Soon' },
+    { path: '/generator', icon: <CodeIcon />, label: 'Generator', chip: 'Coming Soon' },
     { path: '/security-checks', icon: <CheckCircleIcon />, label: 'Security Checks' },
-    { path: '/intelligence', icon: <PublicIcon />, label: 'Intelligence' },
+    { path: '/intelligence', icon: <PublicIcon />, label: 'Intelligence', chip: 'Coming Soon' },
     { path: '/guides', icon: <BookIcon />, label: 'Guides' },
     { path: '/about', icon: <InfoIcon />, label: 'About' },
   ];
@@ -208,6 +209,21 @@ const Sidebar = ({ children }) => {
                   >
                     <ListItemIcon>{item.icon}</ListItemIcon>
                     {!collapsed && <ListItemText primary={item.label} />}
+                    {!collapsed && item.chip && (
+                      <Chip
+                        label={item.chip}
+                        size="small"
+                        sx={{
+                          ml: 1,
+                          height: 20,
+                          fontSize: '0.65rem',
+                          cursor: 'inherit',
+                          backgroundColor: active ? 'white' : 'rgba(0, 0, 0, 0.08)',
+                          color: active ? 'primary.main' : 'text.secondary',
+                          fontWeight: 600,
+                        }}
+                      />
+                    )}
                   </ListItemButton>
                 </Tooltip>
               </ListItem>

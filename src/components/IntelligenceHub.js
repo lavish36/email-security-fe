@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Typography,
   Box,
+  Fade,
   Tabs,
   Tab,
   TextField,
@@ -38,6 +39,7 @@ import {
   Business as BusinessIcon,
   Shield as ShieldIcon,
   Dns as DnsIcon,
+  RocketLaunch as RocketLaunchIcon,
 } from '@mui/icons-material';
 import { domainSecurityAPI } from '../services/api';
 import StatusIndicator from './StatusIndicator';
@@ -579,150 +581,260 @@ const IntelligenceHub = () => {
 
   return (
     <PageLayout maxWidth="lg">
-      <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
-        Domain Intelligence Hub
-      </Typography>
-
-      <Card sx={{ mb: 3 }}>
-        <CardContent>
-          <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
-            <TextField
-              label="Domain Name"
-              value={domain}
-              onChange={(e) => setDomain(e.target.value)}
-              placeholder="example.com"
-              size="small"
-              sx={{ minWidth: 200, flexGrow: 1 }}
-            />
-
-            {activeTab === 3 && ( // Detailed Threats tab
-              <FormControlLabel
-                control={
-                  <Switch
-                    checked={includeFalsePositives}
-                    onChange={(e) => setIncludeFalsePositives(e.target.checked)}
-                  />
-                }
-                label="Include False Positives"
-              />
-            )}
-          </Box>
-
-          <Tabs
-            value={activeTab}
-            onChange={handleTabChange}
-            variant="scrollable"
-            scrollButtons="auto"
-            sx={{ mb: 3 }}
-          >
-            {tabs.map((tab, index) => (
-              <Tab
-                key={index}
-                label={
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    {tab.label}
-                    <Tooltip title={tab.description} arrow placement="top">
-                      <InfoIcon sx={{ fontSize: 16, color: 'action.active', opacity: 0.7, '&:hover': { opacity: 1 } }} />
-                    </Tooltip>
-                  </Box>
-                }
-                icon={tab.icon}
-                iconPosition="start"
-              />
-            ))}
-          </Tabs>
-
-          <Box sx={{ mb: 3 }}>
-            <Button
-              variant="contained"
-              onClick={() => fetchData(tabs[activeTab].type)}
-              disabled={loading || !domain.trim()}
-              startIcon={loading ? <CircularProgress size={20} /> : <SearchIcon />}
-              sx={{ mr: 2 }}
+      <Grid container spacing={3}>
+        <Grid item xs={12}>
+          <Fade in timeout={800}>
+            <Card
+              elevation={0}
+              sx={{
+                border: '1px solid',
+                borderColor: 'divider',
+                borderRadius: 0,
+                overflow: 'hidden',
+                mb: 3,
+              }}
             >
-              {loading ? 'Analyzing...' : `Analyze ${tabs[activeTab].label}`}
-            </Button>
-
-            {recentDomains.length > 0 && (
-              <Box sx={{ mt: 2 }}>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                  Recent domains:
-                </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                  {recentDomains.map((recentDomain) => (
-                    <Chip
-                      key={recentDomain}
-                      label={recentDomain}
-                      size="small"
-                      onClick={() => setDomain(recentDomain)}
-                      clickable
-                    />
-                  ))}
-                </Box>
-              </Box>
-            )}
-          </Box>
-
-          {error && (
-            <Alert severity="error" sx={{ mb: 3 }}>
-              {error}
-            </Alert>
-          )}
-
-          {renderResults()}
-        </CardContent>
-      </Card>
-
-      {/* Blacklist Information */}
-      {blacklistInfo && activeTab >= 2 && activeTab <= 3 && (
-        <Card>
-          <CardContent>
-            <Typography variant="h6" sx={{ mb: 2 }}>
-              Available Blacklists ({blacklistInfo.total_blacklists})
-            </Typography>
-
-            <Grid container spacing={2}>
-              {blacklistInfo.categories?.map((category) => (
-                <Grid item key={category} xs={6} sm={3}>
-                  <Chip label={category} variant="outlined" />
-                </Grid>
-              ))}
-            </Grid>
-
-            {blacklistInfo.blacklists && (
-              <Box sx={{ mt: 3 }}>
-                <Typography variant="subtitle2" sx={{ mb: 1 }}>
-                  Blacklist Details
-                </Typography>
-                <List dense>
-                  {blacklistInfo.blacklists.slice(0, 5).map((blacklist, index) => (
-                    <ListItem key={index}>
-                      <ListItemIcon>
-                        <Chip
-                          label={blacklist.severity}
-                          size="small"
-                          color={
-                            blacklist.severity === 'high' ? 'error' :
-                              blacklist.severity === 'medium' ? 'warning' : 'default'
-                          }
-                        />
-                      </ListItemIcon>
-                      <ListItemText
-                        primary={blacklist.name}
-                        secondary={blacklist.description}
+              <CardContent sx={{
+                py: { xs: 8, md: 12 },
+                textAlign: 'center',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: 400
+              }}>
+                <Fade in timeout={1000}>
+                  <Box>
+                    <Box
+                      sx={{
+                        display: 'inline-flex',
+                        p: 4,
+                        mb: 4,
+                        borderRadius: '50%',
+                        bgcolor: 'rgba(255, 152, 0, 0.1)',
+                        color: 'warning.main',
+                        position: 'relative',
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          borderRadius: '50%',
+                          border: '2px solid',
+                          borderColor: 'warning.main',
+                          opacity: 0.3,
+                          animation: 'pulse 2s infinite',
+                          '@keyframes pulse': {
+                            '0%': { transform: 'scale(1)', opacity: 0.3 },
+                            '50%': { transform: 'scale(1.1)', opacity: 0.1 },
+                            '100%': { transform: 'scale(1)', opacity: 0.3 },
+                          },
+                        }}
                       />
-                    </ListItem>
-                  ))}
-                </List>
-                {blacklistInfo.blacklists.length > 5 && (
-                  <Typography variant="body2" color="text.secondary">
-                    And {blacklistInfo.blacklists.length - 5} more...
-                  </Typography>
+                      <RocketLaunchIcon sx={{ fontSize: 64 }} />
+                    </Box>
+
+                    <Typography variant="h3" gutterBottom sx={{ fontWeight: 800, mb: 2 }}>
+                      Intelligence Hub
+                      <Box component="span" sx={{ color: 'warning.main', display: 'block' }}>Coming Soon</Box>
+                    </Typography>
+
+                    <Typography
+                      variant="h6"
+                      color="text.secondary"
+                      sx={{
+                        maxWidth: 600,
+                        mx: 'auto',
+                        mb: 5,
+                        fontWeight: 400,
+                        lineHeight: 1.6
+                      }}
+                    >
+                      Get comprehensive insights into domain reputation, geolocation, and security threats in one place.
+                    </Typography>
+
+                    <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center' }}>
+                      <Button
+                        variant="outlined"
+                        color="inherit"
+                        size="large"
+                        disabled
+                        startIcon={<SecurityIcon />}
+                        sx={{ borderRadius: 2 }}
+                      >
+                        Threat Analysis
+                      </Button>
+                      <Button
+                        variant="outlined"
+                        color="inherit"
+                        size="large"
+                        disabled
+                        startIcon={<LocationOnIcon />}
+                        sx={{ borderRadius: 2 }}
+                      >
+                        Geolocation
+                      </Button>
+                    </Box>
+                  </Box>
+                </Fade>
+              </CardContent>
+            </Card>
+          </Fade>
+        </Grid>
+      </Grid>
+
+      {false && (
+        <div>
+          <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
+            Domain Intelligence Hub
+          </Typography>
+
+          <Card sx={{ mb: 3 }}>
+            <CardContent>
+              <Box sx={{ display: 'flex', gap: 2, mb: 3, alignItems: 'center', flexWrap: 'wrap' }}>
+                <TextField
+                  label="Domain Name"
+                  value={domain}
+                  onChange={(e) => setDomain(e.target.value)}
+                  placeholder="example.com"
+                  size="small"
+                  sx={{ minWidth: 200, flexGrow: 1 }}
+                />
+
+                {activeTab === 3 && ( // Detailed Threats tab
+                  <FormControlLabel
+                    control={
+                      <Switch
+                        checked={includeFalsePositives}
+                        onChange={(e) => setIncludeFalsePositives(e.target.checked)}
+                      />
+                    }
+                    label="Include False Positives"
+                  />
                 )}
               </Box>
-            )}
-          </CardContent>
-        </Card>
+
+              <Tabs
+                value={activeTab}
+                onChange={handleTabChange}
+                variant="scrollable"
+                scrollButtons="auto"
+                sx={{ mb: 3 }}
+              >
+                {tabs.map((tab, index) => (
+                  <Tab
+                    key={index}
+                    label={
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        {tab.label}
+                        <Tooltip title={tab.description} arrow placement="top">
+                          <InfoIcon sx={{ fontSize: 16, color: 'action.active', opacity: 0.7, '&:hover': { opacity: 1 } }} />
+                        </Tooltip>
+                      </Box>
+                    }
+                    icon={tab.icon}
+                    iconPosition="start"
+                  />
+                ))}
+              </Tabs>
+
+              <Box sx={{ mb: 3 }}>
+                <Button
+                  variant="contained"
+                  onClick={() => fetchData(tabs[activeTab].type)}
+                  disabled={loading || !domain.trim()}
+                  startIcon={loading ? <CircularProgress size={20} /> : <SearchIcon />}
+                  sx={{ mr: 2 }}
+                >
+                  {loading ? 'Analyzing...' : `Analyze ${tabs[activeTab].label}`}
+                </Button>
+
+                {recentDomains.length > 0 && (
+                  <Box sx={{ mt: 2 }}>
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                      Recent domains:
+                    </Typography>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                      {recentDomains.map((recentDomain) => (
+                        <Chip
+                          key={recentDomain}
+                          label={recentDomain}
+                          size="small"
+                          onClick={() => setDomain(recentDomain)}
+                          clickable
+                        />
+                      ))}
+                    </Box>
+                  </Box>
+                )}
+              </Box>
+
+              {error && (
+                <Alert severity="error" sx={{ mb: 3 }}>
+                  {error}
+                </Alert>
+              )}
+
+              {renderResults()}
+            </CardContent>
+          </Card>
+
+          {/* Blacklist Information */}
+          {blacklistInfo && activeTab >= 2 && activeTab <= 3 && (
+            <Card>
+              <CardContent>
+                <Typography variant="h6" sx={{ mb: 2 }}>
+                  Available Blacklists ({blacklistInfo.total_blacklists})
+                </Typography>
+
+                <Grid container spacing={2}>
+                  {blacklistInfo.categories?.map((category) => (
+                    <Grid item key={category} xs={6} sm={3}>
+                      <Chip label={category} variant="outlined" />
+                    </Grid>
+                  ))}
+                </Grid>
+
+                {blacklistInfo.blacklists && (
+                  <Box sx={{ mt: 3 }}>
+                    <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                      Blacklist Details
+                    </Typography>
+                    <List dense>
+                      {blacklistInfo.blacklists.slice(0, 5).map((blacklist, index) => (
+                        <ListItem key={index}>
+                          <ListItemIcon>
+                            <Chip
+                              label={blacklist.severity}
+                              size="small"
+                              color={
+                                blacklist.severity === 'high' ? 'error' :
+                                  blacklist.severity === 'medium' ? 'warning' : 'default'
+                              }
+                            />
+                          </ListItemIcon>
+                          <ListItemText
+                            primary={blacklist.name}
+                            secondary={blacklist.description}
+                          />
+                        </ListItem>
+                      ))}
+                    </List>
+                    {blacklistInfo.blacklists.length > 5 && (
+                      <Typography variant="body2" color="text.secondary">
+                        And {blacklistInfo.blacklists.length - 5} more...
+                      </Typography>
+                    )}
+                  </Box>
+                )}
+              </CardContent>
+            </Card>
+          )}
+        </div>
       )}
     </PageLayout>
   );

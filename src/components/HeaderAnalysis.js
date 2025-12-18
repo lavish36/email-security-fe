@@ -24,6 +24,8 @@ import {
   Info as InfoIcon,
   CheckCircle as CheckCircleIcon,
   Security as SecurityIcon,
+  RocketLaunch as RocketLaunchIcon,
+  Speed as SpeedIcon,
 } from '@mui/icons-material';
 import { domainSecurityAPI, apiUtils } from '../services/api';
 import { useNavigate } from 'react-router-dom';
@@ -420,7 +422,95 @@ const HeaderAnalysis = () => {
                 mb: 3,
               }}
             >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+              <CardContent sx={{
+                py: { xs: 8, md: 12 },
+                textAlign: 'center',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: 400
+              }}>
+                <Fade in timeout={1000}>
+                  <Box>
+                    <Box
+                      sx={{
+                        display: 'inline-flex',
+                        p: 4,
+                        mb: 4,
+                        borderRadius: '50%',
+                        bgcolor: 'rgba(255, 152, 0, 0.1)',
+                        color: 'warning.main',
+                        position: 'relative',
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          borderRadius: '50%',
+                          border: '2px solid',
+                          borderColor: 'warning.main',
+                          opacity: 0.3,
+                          animation: 'pulse 2s infinite',
+                          '@keyframes pulse': {
+                            '0%': { transform: 'scale(1)', opacity: 0.3 },
+                            '50%': { transform: 'scale(1.1)', opacity: 0.1 },
+                            '100%': { transform: 'scale(1)', opacity: 0.3 },
+                          },
+                        }}
+                      />
+                      <RocketLaunchIcon sx={{ fontSize: 64 }} />
+                    </Box>
+
+                    <Typography variant="h3" gutterBottom sx={{ fontWeight: 800, mb: 2 }}>
+                      Email Header Analysis
+                      <Box component="span" sx={{ color: 'warning.main', display: 'block' }}>Coming Soon</Box>
+                    </Typography>
+
+                    <Typography
+                      variant="h6"
+                      color="text.secondary"
+                      sx={{
+                        maxWidth: 600,
+                        mx: 'auto',
+                        mb: 5,
+                        fontWeight: 400,
+                        lineHeight: 1.6
+                      }}
+                    >
+                      We're building a powerful engine to visualize email hops, decode authentication headers, and expose security gaps in real-time.
+                    </Typography>
+
+                    {/* <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center' }}> */}
+                      {/* <Button
+                        variant="outlined"
+                        color="inherit"
+                        size="large"
+                        disabled
+                        startIcon={<CodeIcon />}
+                        sx={{ borderRadius: 2 }}
+                      >
+                        Deep Inspection
+                      </Button> */}
+                      {/* <Button
+                        variant="outlined"
+                        color="inherit"
+                        size="large"
+                        disabled
+                        startIcon={<SpeedIcon />}
+                        sx={{ borderRadius: 2 }}
+                      >
+                        Performance Metrics
+                      </Button>
+                    </Box> */}
+                  </Box>
+                </Fade>
+              </CardContent>
+              {/* <CardContent sx={{ p: { xs: 3, md: 4 } }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
                   <CodeIcon color="primary" />
                   <Typography variant="h5" sx={{ fontWeight: 600 }}>
@@ -646,7 +736,7 @@ const HeaderAnalysis = () => {
                     {error}
                   </Alert>
                 )}
-              </CardContent>
+              </CardContent> */}
             </Card>
           </Fade>
 
@@ -784,13 +874,13 @@ const HeaderAnalysis = () => {
                 top: 20,
               }}
             >
-              <CardContent sx={{ p: 3 }}>
+              {/* <CardContent sx={{ p: 3 }}>
                 <Typography variant="h6" gutterBottom sx={{ fontWeight: 600, mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
                   <InfoIcon color="primary" />
                   Recent History
                 </Typography>
                 <HistoryList history={history} onSelect={(item) => setResult(item.data)} />
-              </CardContent>
+              </CardContent> */}
             </Card>
           </Fade>
         </Grid>
